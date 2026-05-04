@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ODQZ Casa - Find your dream home with our premium real estate platform">
+    <title>ODQZ Casa - Real Estate & Home Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: white;
+        }
+        
+        header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2a9d8f;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+        
+        nav a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #2a9d8f;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #e8f5f3 0%, #f0fffe 100%);
+            padding: 80px 20px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+        
+        .hero-text h1 span {
+            color: #2a9d8f;
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .search-filters {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-row input, .filter-row select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #2a9d8f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background: #1f8b7d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(42,157,143,0.3);
+        }
+        
+        .hero-visual {
+            background: linear-gradient(135deg, #2a9d8f 0%, #1f8b7d 100%);
+            border-radius: 15px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #2c2c2c;
+        }
+        
+        .listings-section {
+            background: #f9fafa;
+        }
+        
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .listing-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .listing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .listing-image {
+            background: linear-gradient(135deg, #2a9d8f 0%, #1f8b7d 100%);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+        }
+        
+        .listing-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #2a9d8f;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .listing-info {
+            padding: 25px;
+        }
+        
+        .listing-location {
+            color: #2a9d8f;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .listing-info h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #2c2c2c;
+        }
+        
+        .listing-details {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .listing-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .features-section {
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #2c2c2c;
+        }
+        
+        .feature p {
+            color: #666;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #2a9d8f 0%, #1f8b7d 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            background: #f9fafa;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏠 ODQZ CASA</div>
+            <ul>
+                <li><a href="#listings">Listings</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Find Your <span>Dream Home</span></h1>
+                <p>Discover premium properties in the most desirable locations. Your perfect home is waiting.</p>
+                <div class="search-filters">
+                    <div class="filter-row">
+                        <input type="text" placeholder="Location or neighborhood">
+                        <select>
+                            <option>Property Type</option>
+                            <option>House</option>
+                            <option>Apartment</option>
+                            <option>Condo</option>
+                        </select>
+                        <input type="number" placeholder="Min Price">
+                        <input type="number" placeholder="Max Price">
+                    </div>
+                    <button class="btn">Search Properties</button>
+                </div>
+            </div>
+            <div class="hero-visual">🏡</div>
+        </div>
+    </section>
+
+    <section class="listings-section" id="listings">
+        <div class="container">
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <div class="listing-image">
+                        🏘️
+                        <div class="listing-price">$850K</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-location">Downtown District</div>
+                        <h3>Modern Downtown Penthouse</h3>
+                        <div class="listing-details">
+                            <div class="detail-item">4 🛏️</div>
+                            <div class="detail-item">3 🚿</div>
+                            <div class="detail-item">2,400 ft²</div>
+                        </div>
+                        <p class="listing-desc">Luxury penthouse with panoramic city views and premium finishes.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        🏗️
+                        <div class="listing-price">$650K</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-location">Suburban Living</div>
+                        <h3>Spacious Family Home</h3>
+                        <div class="listing-details">
+                            <div class="detail-item">5 🛏️</div>
+                            <div class="detail-item">3 🚿</div>
+                            <div class="detail-item">3,200 ft²</div>
+                        </div>
+                        <p class="listing-desc">Perfect family home with large backyard and excellent schools nearby.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        🏖️
+                        <div class="listing-price">$1.2M</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-location">Waterfront Estates</div>
+                        <h3>Beachfront Luxury Villa</h3>
+                        <div class="listing-details">
+                            <div class="detail-item">6 🛏️</div>
+                            <div class="detail-item">5 🚿</div>
+                            <div class="detail-item">4,500 ft²</div>
+                        </div>
+                        <p class="listing-desc">Exclusive beachfront property with private access and resort amenities.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose ODQZ Casa</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Expert Search</h3>
+                    <p>Advanced filters and AI-powered recommendations to find your ideal property.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Verified Listings</h3>
+                    <p>All properties verified and professionally photographed for accuracy.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💼</div>
+                    <h3>Expert Agents</h3>
+                    <p>Professional real estate agents ready to guide you through the entire process.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Transactions</h3>
+                    <p>Safe and transparent property transactions with legal protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Properties Listed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$2B+</div>
+                    <div class="stat-label">Transactions</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Find Your Home?</h2>
+            <p>Start your property search today with ODQZ Casa</p>
+            <a href="#listings" class="btn">Explore Listings</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ODQZ Casa. All rights reserved.</p>
+    </footer>
+</body>
+</html>
